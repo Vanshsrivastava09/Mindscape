@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: mindscape-night-sanctuary
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true          # Render auto-generates a secure value
+      - key: ANTHROPIC_API_KEY
+        sync: false                  # You fill this in Render dashboard
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+    disk:
+      name: mindscape-db
+      mountPath: /opt/render/project/src/instance
+      sizeGB: 1
